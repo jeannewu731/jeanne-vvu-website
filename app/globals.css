@@ -1,0 +1,126 @@
+:root {
+  --ink: #17100e;
+  --serif: "Bodoni 72", Didot, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; min-width: 320px; min-height: 100%; margin: 0; overflow-x: clip; }
+body { background: #1a0909; color: #eee2cf; font-family: var(--serif); }
+a { color: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reference-stage {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.home-stage { background: #2b0504; }
+.painting-stage { background: #eee6d6; }
+.contact-stage { background: #180605; }
+.about-stage { background: #390807; }
+.reference-canvas { position: relative; overflow: hidden; flex: none; }
+.reference-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.home-canvas { width: min(100vw, 177.47svh); aspect-ratio: 1670 / 941; }
+.contact-canvas { width: min(100vw, 177.98svh); aspect-ratio: 1673 / 940; }
+.painting-canvas { width: min(100vw, 178.09svh); aspect-ratio: 1674 / 940; }
+.about-canvas { width: min(100vw, 178.28svh); aspect-ratio: 1674 / 939; }
+
+/* One shared navigation component uses transparent links over reference lettering. */
+.global-brand, .global-navigation-link, .painting-hit, .contact-hotspot {
+  position: absolute;
+  display: block;
+  color: transparent;
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.global-brand:focus-visible, .global-navigation-link:focus-visible, .painting-hit:focus-visible, .contact-hotspot:focus-visible {
+  outline: 2px solid rgba(229, 190, 129, .8);
+  outline-offset: -2px;
+}
+.global-brand--home { z-index: 3; left: 25%; top: 28%; width: 50%; height: 16%; }
+.global-brand--image-header { z-index: 3; left: 3%; top: 3%; width: 16%; height: 10%; }
+.global-navigation--home { position: absolute; z-index: 2; inset: 0; }
+.global-navigation--home .global-navigation-link { left: 34%; width: 32%; height: 6%; }
+.global-navigation--home .global-navigation-link:nth-child(1) { top: 54.8%; }
+.global-navigation--home .global-navigation-link:nth-child(2) { top: 62.8%; }
+.global-navigation--home .global-navigation-link:nth-child(3) { top: 70.9%; }
+.global-navigation--image-header { position: absolute; z-index: 2; inset: 0; }
+.global-navigation--image-header .global-navigation-link { top: 1.5%; height: 9%; }
+.global-navigation--image-header .global-navigation-link:nth-child(1) { left: 65%; width: 12%; }
+.global-navigation--image-header .global-navigation-link:nth-child(2) { left: 77%; width: 11%; }
+.global-navigation--image-header .global-navigation-link:nth-child(3) { left: 87%; width: 12%; }
+.painting-artwork {
+  position: absolute;
+  z-index: 1;
+  left: 24.25%;
+  top: 30.85%;
+  width: 51.5%;
+  aspect-ratio: 862 / 510;
+}
+.painting-artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.painting-hit { z-index: 2; top: 49%; width: 5%; height: 7%; }
+.painting-hit--previous { left: 18%; }
+.painting-hit--next { right: 18%; }
+
+.contact-hotspot { z-index: 3; height: 7%; top: 66%; }
+.contact-hotspot--email { left: 22%; width: 26%; }
+.contact-hotspot--instagram { left: 53%; width: 24%; }
+
+.artist-statement-editable {
+  position: absolute;
+  z-index: 1;
+  left: 15%;
+  top: 20%;
+  width: 34%;
+  height: 57%;
+  padding: 2%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #34241c;
+  font: 18px/1.65 var(--serif);
+}
+.artist-statement-editable:focus-visible { outline: 1px solid rgba(103, 70, 43, .28); }
+
+@media (max-width: 600px) {
+  .home-canvas { width: min(100vw, 177.47svh); }
+  .contact-canvas { width: min(100vw, 177.98svh); }
+  .painting-canvas { width: min(100vw, 178.09svh); }
+  .about-canvas { width: min(100vw, 178.28svh); }
+  .global-navigation--home .global-navigation-link { left: 31%; width: 38%; height: 8%; }
+  .global-navigation--home .global-navigation-link:nth-child(1) { top: 53.8%; }
+  .global-navigation--home .global-navigation-link:nth-child(2) { top: 61.8%; }
+  .global-navigation--home .global-navigation-link:nth-child(3) { top: 69.9%; }
+  .global-navigation--image-header .global-navigation-link { top: 0; height: 12%; }
+  .global-navigation--image-header .global-navigation-link:nth-child(1) { left: 63%; width: 13%; }
+  .global-navigation--image-header .global-navigation-link:nth-child(2) { left: 76%; width: 12%; }
+  .global-navigation--image-header .global-navigation-link:nth-child(3) { left: 87%; width: 12%; }
+  .painting-hit { width: 8%; height: 10%; }
+  .contact-hotspot { top: 65%; height: 10%; }
+  .contact-hotspot--email { left: 17%; width: 31%; }
+  .contact-hotspot--instagram { left: 52%; width: 30%; }
+  .artist-statement-editable { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
