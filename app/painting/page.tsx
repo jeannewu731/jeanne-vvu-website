@@ -1,19 +1,23 @@
-import Link from "next/link";
+import { PaintingArtworkViewer } from "@/components/painting-artwork";
 import { SiteNavigation } from "@/components/site-navigation";
+import { orderedPaintingManifest } from "@/data/painting-manifest";
+
+const [featuredArtwork, ...remainingArtworks] = orderedPaintingManifest;
 
 export default function PaintingPage() {
   return (
-    <main className="reference-stage painting-stage">
-      <section className="reference-canvas painting-canvas" aria-label="Painting portfolio">
-        <img className="reference-image" src="/painting-approved.png" alt="" />
+    <main className="painting-portfolio-page">
+      <section className="reference-canvas painting-canvas painting-portfolio-hero" aria-label="Painting portfolio">
+        <img className="reference-image" src="/backgrounds/painting-page.png" alt="" />
+        <div className="painting-hero-content-cover" aria-hidden="true" />
         <h1 className="visually-hidden">Painting</h1>
         <SiteNavigation variant="image-header" />
-        <article className="painting-artwork">
-          <img src="/artwork/tango-at-night.png" alt="Tango at Night, oil on canvas, 70 × 77 cm, 2026" />
-          <h2 className="visually-hidden">Tango at Night</h2>
-        </article>
-        <Link className="painting-hit painting-hit--previous" href="/painting" aria-label="Previous painting" />
-        <Link className="painting-hit painting-hit--next" href="/painting" aria-label="Next painting" />
+        <PaintingArtworkViewer work={featuredArtwork} featured />
+      </section>
+      <section className="painting-artwork-list" aria-label="All paintings">
+        {remainingArtworks.map((work) => (
+          <PaintingArtworkViewer key={work.id} work={work} />
+        ))}
       </section>
     </main>
   );

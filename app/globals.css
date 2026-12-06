@@ -35,12 +35,12 @@ a { color: inherit; }
 .painting-stage { background: #eee6d6; }
 .contact-stage { background: #180605; }
 .about-stage { background: #390807; }
-.reference-canvas { position: relative; overflow: hidden; flex: none; }
+.reference-canvas { position: relative; overflow: hidden; flex: none; container-type: inline-size; }
 .reference-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .home-canvas { width: min(100vw, 177.47svh); aspect-ratio: 1670 / 941; }
 .contact-canvas { width: min(100vw, 177.98svh); aspect-ratio: 1673 / 940; }
 .painting-canvas { width: min(100vw, 178.09svh); aspect-ratio: 1674 / 940; }
-.about-canvas { width: min(100vw, 178.28svh); aspect-ratio: 1674 / 939; }
+.about-canvas { width: min(100vw, 178.28svh); aspect-ratio: 1674 / 978; }
 
 /* One shared navigation component uses transparent links over reference lettering. */
 .global-brand, .global-navigation-link, .painting-hit, .contact-hotspot {
@@ -51,22 +51,162 @@ a { color: inherit; }
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.global-brand:focus-visible, .global-navigation-link:focus-visible, .painting-hit:focus-visible, .contact-hotspot:focus-visible {
+.global-brand:focus-visible, .site-header-brand:focus-visible, .global-navigation-link:focus-visible, .painting-hit:focus-visible, .contact-hotspot:focus-visible {
   outline: 2px solid rgba(229, 190, 129, .8);
   outline-offset: -2px;
 }
 .global-brand--home { z-index: 3; left: 25%; top: 28%; width: 50%; height: 16%; }
-.global-brand--image-header { z-index: 3; left: 3%; top: 3%; width: 16%; height: 10%; }
 .global-navigation--home { position: absolute; z-index: 2; inset: 0; }
-.global-navigation--home .global-navigation-link { left: 34%; width: 32%; height: 6%; }
-.global-navigation--home .global-navigation-link:nth-child(1) { top: 54.8%; }
-.global-navigation--home .global-navigation-link:nth-child(2) { top: 62.8%; }
-.global-navigation--home .global-navigation-link:nth-child(3) { top: 70.9%; }
-.global-navigation--image-header { position: absolute; z-index: 2; inset: 0; }
-.global-navigation--image-header .global-navigation-link { top: 1.5%; height: 9%; }
-.global-navigation--image-header .global-navigation-link:nth-child(1) { left: 65%; width: 12%; }
-.global-navigation--image-header .global-navigation-link:nth-child(2) { left: 77%; width: 11%; }
-.global-navigation--image-header .global-navigation-link:nth-child(3) { left: 87%; width: 12%; }
+.global-navigation--home::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, #f9dcc2 0 68%, transparent 100%) 50% 58.2% / 24% 4.5% no-repeat,
+    radial-gradient(ellipse at center, #f9dcc2 0 68%, transparent 100%) 50% 66% / 24% 4.5% no-repeat,
+    radial-gradient(ellipse at center, #f9dcc2 0 68%, transparent 100%) 50% 75% / 24% 4.5% no-repeat;
+}
+.global-navigation--home .global-navigation-link { z-index: 1; left: 34%; width: 32%; height: 4%; display: flex; align-items: center; justify-content: center; }
+.global-navigation--home .global-navigation-link:nth-child(1) { top: 55.8%; }
+.global-navigation--home .global-navigation-link:nth-child(2) { top: 61.2%; }
+.global-navigation--home .global-navigation-link:nth-child(3) { top: 66.6%; }
+.global-navigation--home .global-navigation-link:nth-child(4) { top: 71.9%; }
+.global-navigation--home .navigation-label {
+  color: #5b211b;
+  font-family: "Cormorant Garamond", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(5px, 1.85cqw, 25px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.painting-canvas, .other-works-hero {
+  --header-ink: #4c211d;
+  --header-rule: rgba(76, 33, 29, .55);
+}
+.about-canvas, .contact-canvas {
+  --header-ink: #eadbc3;
+  --header-rule: rgba(234, 219, 195, .58);
+}
+.site-header {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  color: var(--header-ink);
+  background: transparent;
+  font-family: var(--serif);
+}
+.site-header-brand {
+  position: absolute;
+  left: 5.05%;
+  top: 2.75%;
+  color: inherit;
+  font-size: clamp(10px, 1.4cqw, 23px);
+  font-weight: 400;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header-navigation {
+  position: absolute;
+  top: 3.05%;
+  right: 4.9%;
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, .75cqw, 12px);
+  background: transparent;
+}
+.site-header-navigation .global-navigation-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: clamp(6px, .95cqw, 14px);
+  font-weight: 400;
+  letter-spacing: .1em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header-navigation .navigation-roman { margin-right: .42em; font-style: italic; }
+.site-header-navigation .navigation-label { font-style: normal; }
+.site-header-divider {
+  position: absolute;
+  top: 7.7%;
+  left: 4.9%;
+  right: 4.9%;
+  height: 1px;
+  background: var(--header-rule);
+  pointer-events: none;
+}
+
+
+.global-brand--editorial {
+  position: static;
+  display: block;
+  color: #4a1d18;
+  font-size: clamp(11px, .95cqw, 16px);
+  letter-spacing: .2em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.global-navigation--editorial {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.7cqw, 28px);
+}
+.global-navigation--editorial .global-navigation-link {
+  position: static;
+  display: inline-flex;
+  align-items: baseline;
+  width: auto;
+  height: auto;
+  color: #4a1d18;
+  font-size: clamp(8px, .78cqw, 13px);
+  letter-spacing: .14em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.global-navigation--editorial .navigation-roman { margin-right: .4em; font-style: italic; }
+.global-navigation--editorial .navigation-label { font-style: normal; }
+.other-works-stage { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: 0; overflow-x: clip; overflow-y: visible; color: #4a1d18; background: #eee6d6; }
+.other-works-hero { margin: auto 0; }
+.other-works-content-mask { position: absolute; z-index: 1; inset: 7.8% 0 0; background: #f9eee2; }
+.other-works-title {
+  position: absolute;
+  z-index: 2;
+  top: 10.8%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #631218;
+  font-family: var(--serif);
+  font-size: clamp(22px, 4.06cqw, 68px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+}
+.other-works-divider { position: absolute; z-index: 2; top: 20.9%; left: 0; width: 100%; margin: 0; color: #631218; font-size: clamp(7px, 1.2cqw, 20px); line-height: 1; text-align: center; }
+.other-works-divider::before, .other-works-divider::after { content: none; }
+.other-works-list { width: 100%; margin: 0 auto; padding: 0 max(18px, 4.2vw); background: #f9eee2; }
+.other-work-entry { margin: 0 auto clamp(64px, 10vw, 112px); text-align: center; }
+.other-work-image-frame { position: relative; width: min(100%, 862px); margin: 0 auto; }
+.other-work-image { display: block; width: 100%; height: auto; margin: 0 auto; }
+.other-work-image-nav { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.other-work-image-nav button { display: grid; width: 42px; height: 54px; place-items: center; padding: 0; border: 0; color: #6f3832; background: rgba(238, 230, 214, .72); font: 24px/1 var(--serif); cursor: pointer; pointer-events: auto; }
+.other-work-text { max-width: 70ch; margin: 0 auto; color: #4a1d18; font-size: clamp(16px, 1.5vw, 22px); line-height: 1.8; white-space: pre-wrap; }
+.other-work-title { margin: 16px 0 8px; color: #54231e; font-size: clamp(19px, 1.7vw, 25px); font-style: italic; font-weight: 400; }
+.other-work-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; color: #72544d; font-size: clamp(11px, .85vw, 14px); letter-spacing: .04em; }
 .painting-artwork {
   position: absolute;
   z-index: 1;
@@ -84,43 +224,242 @@ a { color: inherit; }
 .contact-hotspot--email { left: 22%; width: 26%; }
 .contact-hotspot--instagram { left: 53%; width: 24%; }
 
-.artist-statement-editable {
-  position: absolute;
-  z-index: 1;
-  left: 15%;
-  top: 20%;
-  width: 34%;
-  height: 57%;
-  padding: 2%;
-  resize: none;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: #34241c;
-  font: 18px/1.65 var(--serif);
-}
-.artist-statement-editable:focus-visible { outline: 1px solid rgba(103, 70, 43, .28); }
+
 
 @media (max-width: 600px) {
   .home-canvas { width: min(100vw, 177.47svh); }
   .contact-canvas { width: min(100vw, 177.98svh); }
   .painting-canvas { width: min(100vw, 178.09svh); }
   .about-canvas { width: min(100vw, 178.28svh); }
-  .global-navigation--home .global-navigation-link { left: 31%; width: 38%; height: 8%; }
-  .global-navigation--home .global-navigation-link:nth-child(1) { top: 53.8%; }
-  .global-navigation--home .global-navigation-link:nth-child(2) { top: 61.8%; }
-  .global-navigation--home .global-navigation-link:nth-child(3) { top: 69.9%; }
-  .global-navigation--image-header .global-navigation-link { top: 0; height: 12%; }
-  .global-navigation--image-header .global-navigation-link:nth-child(1) { left: 63%; width: 13%; }
-  .global-navigation--image-header .global-navigation-link:nth-child(2) { left: 76%; width: 12%; }
-  .global-navigation--image-header .global-navigation-link:nth-child(3) { left: 87%; width: 12%; }
+  .global-navigation--home .global-navigation-link { left: 31%; width: 38%; height: 4%; }
+  .global-navigation--home .global-navigation-link:nth-child(1) { top: 55.8%; }
+  .global-navigation--home .global-navigation-link:nth-child(2) { top: 61.2%; }
+  .global-navigation--home .global-navigation-link:nth-child(3) { top: 66.6%; }
+  .global-navigation--home .global-navigation-link:nth-child(4) { top: 71.9%; }
+  .site-header-brand { left: 5%; top: 2.8%; font-size: clamp(8px, 1.25cqw, 11px); }
+  .site-header-navigation { top: 3.05%; right: 4.8%; gap: clamp(2px, .45cqw, 5px); }
+  .site-header-navigation .global-navigation-link { font-size: clamp(5px, .78cqw, 7px); letter-spacing: .03em; }
+  .site-header-navigation .navigation-roman { margin-right: .22em; }
+  .other-work-image-nav button { width: 34px; height: 44px; font-size: 21px; }
+  .other-work-meta { flex-direction: column; gap: 4px; }
   .painting-hit { width: 8%; height: 10%; }
   .contact-hotspot { top: 65%; height: 10%; }
   .contact-hotspot--email { left: 17%; width: 31%; }
   .contact-hotspot--instagram { left: 52%; width: 30%; }
-  .artist-statement-editable { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+/* Painting portfolio: the intro uses the approved Painting composition; later works follow the same image and caption treatment. */
+.painting-portfolio-page {
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  color: #4a1d18;
+  background: #f9eee2;
+}
+.painting-portfolio-hero { margin-inline: auto; }
+.painting-portfolio-hero .reference-image { object-fit: cover; }
+.painting-hero-content-cover {
+  position: absolute;
+  z-index: 1;
+  inset: 28.8% 0 0;
+  background: #f9eee2;
+}
+.painting-entry { color: #4a1d18; text-align: center; }
+.painting-entry--featured {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: 0;
+}
+.painting-entry--featured .painting-image-frame {
+  position: absolute;
+  top: 30.85%;
+  left: 50%;
+  width: min(51.5%, 862px);
+  aspect-ratio: 862 / 510;
+  transform: translateX(-50%);
+}
+.painting-image-frame {
+  position: relative;
+  display: grid;
+  width: min(100%, 862px);
+  height: min(54.25svh, 510px);
+  margin: 0 auto;
+  place-items: center;
+  touch-action: pan-y;
+}
+.painting-work-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  user-select: none;
+}
+.painting-gallery-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 56px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: #5b211b;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: clamp(27px, 2vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.painting-gallery-arrow--previous { left: clamp(-106px, -6.3vw, -30px); }
+.painting-gallery-arrow--next { right: clamp(-106px, -6.3vw, -30px); }
+.painting-gallery-arrow:focus-visible {
+  outline: 1px solid rgba(91, 33, 27, .65);
+  outline-offset: 2px;
+}
+.painting-artwork-caption { text-align: center; }
+.painting-entry--featured .painting-artwork-caption {
+  position: absolute;
+  top: 88.6%;
+  left: 5%;
+  right: 5%;
+}
+.painting-artwork-title {
+  margin: 0;
+  color: #54231e;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.3vw, 22px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.painting-artwork-metadata {
+  margin: 7px 0 0;
+  color: #72544d;
+  font-family: var(--serif);
+  font-size: clamp(12px, .9vw, 15px);
+  font-weight: 400;
+  letter-spacing: .035em;
+  line-height: 1.35;
+}
+.painting-artwork-list {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(64px, 7.5vw, 104px) 24px 30px;
+  background: #f9eee2;
+}
+.painting-entry--stacked { margin: 0 auto clamp(72px, 8svh, 100px); }
+.painting-entry--stacked .painting-image-frame { margin-bottom: 17px; }
+.painting-entry--stacked .painting-artwork-title {
+  max-width: 58ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+  .painting-portfolio-hero {
+    width: 100%;
+    height: 100svh;
+    min-height: 690px;
+    aspect-ratio: auto;
+  }
+  .painting-portfolio-hero .reference-image { object-fit: cover; }
+  .painting-entry--featured .painting-image-frame {
+    top: 30.8%;
+    width: min(86vw, 862px);
+    height: min(49svh, 510px);
+    aspect-ratio: auto;
+  }
+  .painting-entry--featured .painting-artwork-caption {
+    top: 84%;
+    left: 5%;
+    right: 5%;
+  }
+  .painting-gallery-arrow {
+    width: 40px;
+    height: 50px;
+    font-size: 29px;
+  }
+  .painting-gallery-arrow--previous { left: 1px; }
+  .painting-gallery-arrow--next { right: 1px; }
+  .painting-artwork-list { padding: 56px 20px 20px; }
+  .painting-image-frame { height: min(62svh, 510px); }
+  .painting-entry--stacked { margin-bottom: 74px; }
+  .painting-artwork-metadata { font-size: 12px; }
+}
+/* The About artwork is a single raster; extend its canvas so the original, undistorted composition can move down without cropping. */
+.about-canvas {
+  overflow: hidden;
+  background: #390807;
+}
+.about-canvas > .reference-image {
+  inset: auto;
+  top: 4%;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.about-canvas > .site-header { height: 96%; }
+.artist-statement-book-text {
+  position: absolute;
+  z-index: 2;
+  top: 23.5%;
+  left: 20%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 16%;
+  width: 60%;
+  height: 54%;
+  color: #5b211b;
+  font-family: "Baskerville", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  font-size: clamp(11px, 1.25cqw, 21px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.34;
+  text-align: left;
+  outline: none;
+}
+.artist-statement-book-page {
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.artist-statement-book-page p { margin: 0 0 .92em; }
+.artist-statement-book-page p:last-child { margin-bottom: 0; }
+.artist-statement-continuation { margin-top: 0; }
+.artist-statement-dropcap {
+  float: left;
+  margin: .035em .1em 0 0;
+  color: inherit;
+  font-family: "Baskerville", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  font-size: 2.35em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: .8;
+}
+.artist-statement-book-text:focus-visible { outline: 1px solid rgba(83, 55, 46, .28); outline-offset: -2px; }
+.artist-statement-book-page::-webkit-scrollbar { display: none; }
+.about-stage { align-items: start; }
+@media (max-width: 760px) {
+  .artist-statement-book-text { font-size: 11px; line-height: 1.27; }
+  .artist-statement-dropcap { font-size: 2.15em; }
 }
