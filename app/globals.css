@@ -682,3 +682,16 @@ a { color: inherit; }
     content: url("/backgrounds/contact-gallery-final-v2.png");
   }
 }
+
+@media (min-width: 768px) {
+  .painting-entry--featured .painting-gallery-arrow {
+    z-index: 50;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .painting-portfolio-page .site-header { pointer-events: none !important; }
+  .painting-portfolio-page .site-header a,
+  .painting-portfolio-page .site-header button { pointer-events: auto !important; }
+}
