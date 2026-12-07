@@ -66,7 +66,8 @@ export function PaintingArtworkViewer({ work, featured = false }: PaintingArtwor
             <button
               type="button"
               className="painting-gallery-arrow painting-gallery-arrow--next"
-              onClick={() => moveImage(1)}
+  onClick={() => moveImage(1)}           
+
               aria-label={`Next image of ${work.title}`}
             >
               ›

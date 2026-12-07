@@ -34,13 +34,23 @@ a { color: inherit; }
 .home-stage { background: #2b0504; }
 .painting-stage { background: #eee6d6; }
 .contact-stage { background: #180605; }
-.about-stage { background: #390807; }
+.about-stage {
+  background-color: #390807;
+}
 .reference-canvas { position: relative; overflow: hidden; flex: none; container-type: inline-size; }
 .reference-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .home-canvas { width: min(100vw, 177.47svh); aspect-ratio: 1670 / 941; }
 .contact-canvas { width: min(100vw, 177.98svh); aspect-ratio: 1673 / 940; }
 .painting-canvas { width: min(100vw, 178.09svh); aspect-ratio: 1674 / 940; }
-.about-canvas { width: min(100vw, 178.28svh); aspect-ratio: 1674 / 978; }
+.about-canvas {
+  width: min(100vw, 178.28svh);
+  aspect-ratio: 1674 / 978;
+}
+.about-canvas .reference-image {
+  object-fit: cover;
+  transform: scale(1.09);
+  transform-origin: center center;
+}
 
 /* One shared navigation component uses transparent links over reference lettering. */
 .global-brand, .global-navigation-link, .painting-hit, .contact-hotspot {
@@ -83,7 +93,7 @@ a { color: inherit; }
   line-height: 1;
   white-space: nowrap;
 }
-.painting-canvas, .other-works-hero {
+.painting-canvas, .other-works-top {
   --header-ink: #4c211d;
   --header-rule: rgba(76, 33, 29, .55);
 }
@@ -178,13 +188,21 @@ a { color: inherit; }
 }
 .global-navigation--editorial .navigation-roman { margin-right: .4em; font-style: italic; }
 .global-navigation--editorial .navigation-label { font-style: normal; }
-.other-works-stage { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: 0; overflow-x: clip; overflow-y: visible; color: #4a1d18; background: #eee6d6; }
-.other-works-hero { margin: auto 0; }
-.other-works-content-mask { position: absolute; z-index: 1; inset: 7.8% 0 0; background: #f9eee2; }
+.other-works-top {
+  position: relative;
+  width: min(100vw, 178.09svh);
+  height: calc(min(100vw, 178.09svh) * 940 / 1674 * .36);
+  margin: 0 auto;
+  background: #f9eee2;
+  container-type: inline-size;
+}
+.other-works-top .site-header-brand { top: 7.64%; }
+.other-works-top .site-header-navigation { top: 8.47%; }
+.other-works-top .site-header-divider { top: 21.39%; }
 .other-works-title {
   position: absolute;
   z-index: 2;
-  top: 10.8%;
+  top: 30%;
   left: 0;
   width: 100%;
   margin: 0;
@@ -196,17 +214,64 @@ a { color: inherit; }
   line-height: 1.05;
   text-align: center;
 }
-.other-works-divider { position: absolute; z-index: 2; top: 20.9%; left: 0; width: 100%; margin: 0; color: #631218; font-size: clamp(7px, 1.2cqw, 20px); line-height: 1; text-align: center; }
+.other-works-divider { position: absolute; z-index: 2; top: 58.06%; left: 0; width: 100%; margin: 0; color: #631218; font-size: clamp(7px, 1.2cqw, 20px); line-height: 1; text-align: center; }
 .other-works-divider::before, .other-works-divider::after { content: none; }
-.other-works-list { width: 100%; margin: 0 auto; padding: 0 max(18px, 4.2vw); background: #f9eee2; }
-.other-work-entry { margin: 0 auto clamp(64px, 10vw, 112px); text-align: center; }
-.other-work-image-frame { position: relative; width: min(100%, 862px); margin: 0 auto; }
-.other-work-image { display: block; width: 100%; height: auto; margin: 0 auto; }
-.other-work-image-nav { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
-.other-work-image-nav button { display: grid; width: 42px; height: 54px; place-items: center; padding: 0; border: 0; color: #6f3832; background: rgba(238, 230, 214, .72); font: 24px/1 var(--serif); cursor: pointer; pointer-events: auto; }
-.other-work-text { max-width: 70ch; margin: 0 auto; color: #4a1d18; font-size: clamp(16px, 1.5vw, 22px); line-height: 1.8; white-space: pre-wrap; }
-.other-work-title { margin: 16px 0 8px; color: #54231e; font-size: clamp(19px, 1.7vw, 25px); font-style: italic; font-weight: 400; }
-.other-work-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; color: #72544d; font-size: clamp(11px, .85vw, 14px); letter-spacing: .04em; }
+.other-works-categories {
+  position: absolute;
+  z-index: 5;
+  top: 74%;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px clamp(28px, 4.5cqw, 72px);
+}
+.other-works-categories a {
+  color: #5b211b;
+  font-family: var(--serif);
+  font-size: clamp(13px, 1.15cqw, 18px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .03em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.other-works-categories a:focus-visible {
+  outline: 2px solid rgba(229, 190, 129, .8);
+  outline-offset: 3px;
+}
+.other-works-page .other-works-sections { padding-top: clamp(8px, 1.5vw, 20px); }
+.other-works-section { scroll-margin-top: 24px; }
+.other-works-section + .other-works-section { margin-top: clamp(12px, 2vw, 28px); }
+.other-works-section-title {
+  margin: 0 0 clamp(22px, 3vw, 36px);
+  color: #54231e;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-align: center;
+}
+.other-works-counter {
+  margin: 0 0 8px;
+  color: #72544d;
+  font-family: var(--serif);
+  font-size: clamp(12px, .9vw, 15px);
+  font-weight: 400;
+  letter-spacing: .08em;
+  line-height: 1.35;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+  .other-works-top {
+    width: 100%;
+    height: max(36svh, 250px);
+  }
+}
 .painting-artwork {
   position: absolute;
   z-index: 1;
@@ -240,8 +305,6 @@ a { color: inherit; }
   .site-header-navigation { top: 3.05%; right: 4.8%; gap: clamp(2px, .45cqw, 5px); }
   .site-header-navigation .global-navigation-link { font-size: clamp(5px, .78cqw, 7px); letter-spacing: .03em; }
   .site-header-navigation .navigation-roman { margin-right: .22em; }
-  .other-work-image-nav button { width: 34px; height: 44px; font-size: 21px; }
-  .other-work-meta { flex-direction: column; gap: 4px; }
   .painting-hit { width: 8%; height: 10%; }
   .contact-hotspot { top: 65%; height: 10%; }
   .contact-hotspot--email { left: 17%; width: 31%; }
@@ -270,7 +333,7 @@ a { color: inherit; }
 .painting-entry { color: #4a1d18; text-align: center; }
 .painting-entry--featured {
   position: absolute;
-  z-index: 2;
+  z-index: 20;
   inset: 0;
   margin: 0;
 }
@@ -462,4 +525,60 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .artist-statement-book-text { font-size: 11px; line-height: 1.27; }
   .artist-statement-dropcap { font-size: 2.15em; }
+}
+/* JEANNE VVU PAINTING SIZE TEST */
+
+/* 桌面端：画作完整呈现，不超过屏幕高度的65% */
+.painting-entry--stacked .painting-image-frame {
+  width: min(75vw, 1050px);
+  height: auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.painting-entry--stacked .painting-work-image {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 65svh;
+  object-fit: contain;
+}
+
+/* 手机端：保留完整比例，避免横向溢出 */
+@media (max-width: 760px) {
+  .painting-entry--stacked .painting-image-frame {
+    width: 92vw;
+  }
+
+  .painting-entry--stacked .painting-work-image {
+    max-width: 100%;
+    max-height: 68svh;
+  }
+}
+
+
+/* JEANNE VVU MOBILE GALLERY ARROWS */
+@media (max-width: 760px) {
+  .painting-entry--stacked .painting-gallery-arrow {
+    z-index: 10;
+    width: 48px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .painting-entry--stacked .painting-gallery-arrow--previous {
+    left: 0;
+  }
+
+  .painting-entry--stacked .painting-gallery-arrow--next {
+    right: 0;
+  }
 }
