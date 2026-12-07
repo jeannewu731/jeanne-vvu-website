@@ -402,3 +402,25 @@
     margin-top: -18px !important;
   }
 }
+
+/* Mobile Contact — classical invitation */
+@media (max-width: 767px) {
+  .contact-canvas > .reference-image {
+    content: url("/mobile/contact-invitation.png");
+  }
+
+  .contact-canvas .contact-hotspot--email {
+    top: 47%;
+  }
+
+  .contact-canvas .contact-hotspot--instagram {
+    top: 60%;
+  }
+}
+
+/* Mobile Contact — champagne gold preview */
+@media (max-width: 767px) {
+  .contact-canvas > .reference-image {
+    content: url("/mobile/contact-champagne.png");
+  }
+}

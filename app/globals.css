@@ -668,3 +668,17 @@ a { color: inherit; }
     white-space: nowrap;
   }
 }
+
+/* Desktop Contact — final gallery invitation */
+@media (min-width: 768px) {
+  .contact-canvas > .reference-image {
+    content: url("/backgrounds/contact-gallery-final.png");
+  }
+}
+
+/* Desktop Contact — final recessed diamond frame */
+@media (min-width: 768px) {
+  .contact-canvas > .reference-image {
+    content: url("/backgrounds/contact-gallery-final-v2.png");
+  }
+}
