@@ -582,3 +582,14 @@ a { color: inherit; }
     right: 0;
   }
 }
+
+/* Keep Painting navigation clickable above artwork layers */
+.painting-portfolio-page .site-header {
+  z-index: 30;
+}
+
+/* Keep Contact links clickable above the page artwork */
+.contact-canvas .contact-hotspot {
+  z-index: 30;
+  cursor: pointer;
+}
