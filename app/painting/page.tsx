@@ -8,8 +8,9 @@ export default function PaintingPage() {
   return (
     <main className="painting-portfolio-page">
       <section className="reference-canvas painting-canvas painting-portfolio-hero" aria-label="Painting portfolio">
-        <img className="reference-image" src="/backgrounds/painting-page.png" alt="" />
+        <img className="reference-image" src="/backgrounds/painting-page-clean.png" alt="" />
         <div className="painting-hero-content-cover" aria-hidden="true" />
+
         <h1 className="visually-hidden">Painting</h1>
         <SiteNavigation variant="image-header" />
         <PaintingArtworkViewer work={featuredArtwork} featured />

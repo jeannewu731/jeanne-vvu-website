@@ -1,0 +1,404 @@
+/*
+ * JEANNE VVU — Mobile-only styles
+ * Desktop layouts must remain unchanged.
+ * Mobile adaptations will be added below.
+ */
+
+
+/* JEANNE VVU — Shared mobile navigation */
+.mobile-site-navigation {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-site-navigation {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    color: #f0dfc6;
+    font-family: "Bodoni 72", Didot, Georgia, serif;
+  }
+
+  .mobile-site-navigation-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 8px 18px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    background: rgba(53, 9, 12, 0.96);
+    border-bottom: 1px solid rgba(212, 174, 126, 0.45);
+  }
+
+  .mobile-site-navigation-brand {
+    color: #f0dfc6;
+    font-size: 19px;
+    font-style: italic;
+    letter-spacing: 0.035em;
+    text-decoration: none;
+  }
+
+  .mobile-site-navigation-toggle {
+    min-width: 88px;
+    min-height: 44px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: #f0dfc6;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .mobile-site-navigation-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 22px 24px;
+    background: rgba(53, 9, 12, 0.98);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .mobile-site-navigation-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    color: #f0dfc6;
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 0.045em;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212, 174, 126, 0.22);
+  }
+
+  .mobile-site-navigation-links a:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-site-navigation-links a[aria-current="page"] {
+    color: #e5b77e;
+  }
+
+  .mobile-site-navigation a:focus-visible,
+  .mobile-site-navigation button:focus-visible {
+    outline: 2px solid #e5b77e;
+    outline-offset: 2px;
+  }
+
+  /* Hide the original tiny desktop header on mobile only */
+  .site-header {
+    display: none;
+  }
+}
+
+/* JEANNE VVU — Final mobile homepage */
+@media (max-width: 767px) {
+  .home-stage {
+    display: block;
+    min-height: 100svh;
+    background: #2b0504;
+  }
+
+  .home-canvas {
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: #2b0504;
+  }
+
+  .home-canvas > .reference-image {
+    content: url("/mobile/home.png");
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transform: none;
+  }
+
+  .home-canvas .global-brand--home {
+    left: 12%;
+    top: 32%;
+    width: 76%;
+    height: 13%;
+    z-index: 5;
+  }
+
+  .home-canvas .global-navigation--home {
+    z-index: 6;
+  }
+
+  .home-canvas .global-navigation--home::before {
+    display: none;
+  }
+
+  .home-canvas .global-navigation--home .global-navigation-link {
+    left: 15%;
+    width: 70%;
+    height: 6%;
+    min-height: 44px;
+    z-index: 7;
+  }
+
+  .home-canvas .global-navigation--home .global-navigation-link:nth-child(1) {
+    top: 51%;
+  }
+
+  .home-canvas .global-navigation--home .global-navigation-link:nth-child(2) {
+    top: 57%;
+  }
+
+  .home-canvas .global-navigation--home .global-navigation-link:nth-child(3) {
+    top: 63%;
+  }
+
+  .home-canvas .global-navigation--home .global-navigation-link:nth-child(4) {
+    top: 69%;
+  }
+
+  .home-canvas .global-navigation--home .navigation-label {
+    visibility: hidden;
+  }
+}
+
+/* JEANNE VVU — Mobile About */
+@media (max-width: 767px) {
+  .about-stage {
+    display: block;
+    min-height: 100svh;
+    background: #390807;
+  }
+
+  .about-canvas {
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: #390807;
+  }
+
+  .about-canvas > .reference-image {
+    content: url("/mobile/about.png");
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transform: none;
+  }
+
+  .about-canvas .artist-statement-book-text {
+    position: absolute;
+    z-index: 5;
+    top: 20%;
+    left: 13%;
+    width: 74%;
+    height: 59%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 14%;
+    color: #5b211b;
+    font-family: "Baskerville", "Palatino Linotype", Georgia, serif;
+    font-size: clamp(9px, 2.45vw, 12px);
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .about-canvas .artist-statement-book-page {
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .about-canvas .artist-statement-book-page p {
+    margin: 0 0 0.9em;
+  }
+
+  .about-canvas .artist-statement-dropcap {
+    font-size: 2.1em;
+  }
+}
+
+/* Mobile About — improved reading comfort */
+@media (max-width: 767px) {
+  .about-canvas .artist-statement-book-text {
+    top: 20%;
+    left: 12.5%;
+    width: 75%;
+    height: 59%;
+    column-gap: 12%;
+    font-size: clamp(13px, 3.4vw, 14px);
+    line-height: 1.5;
+    color: #4b241b;
+  }
+
+  .about-canvas .artist-statement-book-page {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .about-canvas .artist-statement-book-page p {
+    margin-bottom: 1.1em;
+  }
+
+  .about-canvas .artist-statement-dropcap {
+    font-size: 2em;
+  }
+}
+
+/* JEANNE VVU — Mobile Contact */
+@media (max-width: 767px) {
+  .contact-stage {
+    display: block;
+    min-height: 100svh;
+    background: #290303;
+  }
+
+  .contact-canvas {
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: #290303;
+  }
+
+  .contact-canvas > .reference-image {
+    content: url("/mobile/contact.png");
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    transform: none;
+  }
+
+  .contact-canvas .contact-hotspot {
+    position: absolute;
+    display: block;
+    left: 12%;
+    width: 76%;
+    height: 9%;
+    min-height: 48px;
+    z-index: 20;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .contact-canvas .contact-hotspot--email {
+    top: 42%;
+  }
+
+  .contact-canvas .contact-hotspot--instagram {
+    top: 57%;
+  }
+}
+
+/* Mobile About — visible reading hint */
+@media (max-width: 767px) {
+  .about-canvas::after {
+    content: "↑  Scroll to read" !important;
+    position: absolute !important;
+    display: block !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 86% !important;
+    bottom: auto !important;
+    z-index: 50 !important;
+    width: 100%;
+    text-align: center;
+    color: #e6c79b !important;
+    font-family: "Baskerville", Georgia, serif;
+    font-size: 15px !important;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+  }
+}
+
+/* Mobile About — refined reading hint */
+@media (max-width: 767px) {
+  .about-canvas::after {
+    content: "⌃\A Scroll to read" !important;
+    position: absolute !important;
+    display: block !important;
+    top: 91% !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 50 !important;
+
+    white-space: pre !important;
+    text-align: center !important;
+    color: #d9b88b !important;
+    font-family: "Baskerville", "Palatino Linotype", Georgia, serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    letter-spacing: 0.07em !important;
+    line-height: 1.9 !important;
+
+    opacity: 0.85 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Mobile Other Works — larger decorative star */
+@media (max-width: 767px) {
+  .other-works-divider {
+    font-size: 18px !important;
+  }
+}
+
+/* Mobile Other Works — match Painting title and star */
+@media (max-width: 767px) {
+  .other-works-title {
+    font-size: clamp(48px, 12vw, 60px) !important;
+  }
+
+  .other-works-divider {
+    font-size: 18px !important;
+    font-family: Georgia, serif !important;
+    transform: scaleX(0.7) scaleY(1.15);
+    transform-origin: center;
+  }
+}
+
+/* Mobile Other Works — exact Painting star */
+@media (max-width: 767px) {
+  .other-works-divider {
+    font-size: 0 !important;
+    transform: none !important;
+    height: 24px !important;
+    background-image: url("/mobile/painting-star.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: auto 24px;
+  }
+}
+
+/* Mobile Other Works — match Painting star size */
+@media (max-width: 767px) {
+  .other-works-divider {
+    background-size: auto 36px !important;
+    background-position: center !important;
+    height: 40px !important;
+    margin-top: -18px !important;
+  }
+}
